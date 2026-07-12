@@ -1,0 +1,81 @@
+{%- comment -%}
+  ------------------------------------------------------------------
+  Custom fonts: Advercase
+  ------------------------------------------------------------------
+  Maps the "Advercase" typeface onto the theme's font roles:
+
+    Headings       -> Advercase Regular      (400, normal)
+    Subheadings    -> Advercase Regular      (400, normal)
+    Accent         -> Advercase Italic       (400, italic)
+    Body/paragraph -> unchanged (system-ui)
+
+  A Bold Italic face (700, italic) is also declared so emphasized
+  headings render with the real face instead of a synthesized one.
+
+  Because Advercase is not part of Shopify's built-in font library,
+  it is loaded here via @font-face and applied by overriding the
+  four CSS font-role variables that Horizon generates in
+  `snippets/theme-styles-variables.liquid`.
+
+  Font files (in the theme's Assets folder):
+    advercase-regular.woff2
+    advercase-bold.woff2
+    advercase-italic.woff2
+    advercase-bold-italic.woff2
+
+  Rendered in layout/theme.liquid immediately AFTER
+  `{%- render 'theme-styles-variables' -%}` so these overrides win.
+{%- endcomment -%}
+
+{% style %}
+  @font-face {
+    font-family: "Advercase";
+    src: url("{{ 'advercase-regular.woff2' | asset_url }}") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Advercase";
+    src: url("{{ 'advercase-bold.woff2' | asset_url }}") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Advercase";
+    src: url("{{ 'advercase-italic.woff2' | asset_url }}") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Advercase";
+    src: url("{{ 'advercase-bold-italic.woff2' | asset_url }}") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  :root {
+    /* Headings -> Advercase Regular */
+    --font-heading--family: "Advercase", sans-serif;
+    --font-heading--style: normal;
+    --font-heading--weight: 400;
+
+    /* Subheadings -> Advercase Regular */
+    --font-subheading--family: "Advercase", sans-serif;
+    --font-subheading--style: normal;
+    --font-subheading--weight: 400;
+
+    /* Accent -> Advercase Italic */
+    --font-accent--family: "Advercase", sans-serif;
+    --font-accent--style: italic;
+    --font-accent--weight: 400;
+
+    /* Body/paragraph intentionally left unchanged (system-ui). */
+  }
+{% endstyle %}
