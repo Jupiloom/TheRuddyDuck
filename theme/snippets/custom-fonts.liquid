@@ -4,40 +4,33 @@
   ------------------------------------------------------------------
   Maps the "Advercase" typeface onto the theme's font roles:
 
-    Headings      -> Advercase Bold      (700, normal)
-    Subheadings   -> Advercase Regular    (400, normal)
-    Accent        -> Advercase Italic     (400, italic)
+    Headings       -> Advercase Bold        (700, normal)
+    Subheadings    -> Advercase Regular      (400, normal)
+    Accent         -> Advercase Italic       (400, italic)
     Body/paragraph -> unchanged (system-ui)
+
+  A Bold Italic face (700, italic) is also declared so emphasized
+  headings render with the real face instead of a synthesized one.
 
   Because Advercase is not part of Shopify's built-in font library,
   it is loaded here via @font-face and applied by overriding the
   four CSS font-role variables that Horizon generates in
   `snippets/theme-styles-variables.liquid`.
 
-  SETUP
-  1. Upload the font files to the theme's Assets folder
-     (Online Store > Themes > ... > Edit code > Assets > Add a new asset).
-     Expected filenames (rename your files to match, or edit below):
-         Advercase-Bold.woff2      (+ optional Advercase-Bold.woff)
-         Advercase-Regular.woff2   (+ optional Advercase-Regular.woff)
-         Advercase-Italic.woff2    (+ optional Advercase-Italic.woff)
-  2. Render this snippet in `layout/theme.liquid`, immediately AFTER
-     `{%- render 'theme-styles-variables' -%}`, so these overrides win:
-         {%- render 'custom-fonts' -%}
+  Font files (in the theme's Assets folder):
+    advercase-regular.woff2
+    advercase-bold.woff2
+    advercase-italic.woff2
+    advercase-bold-italic.woff2
 
-  NOTE ON ITALIC
-  The free version of Advercase ships Regular + Bold only (no true
-  italic). If you don't have an italic file, delete the italic
-  @font-face block below and keep `--font-accent--style: italic;` —
-  the browser will synthesize a slanted (faux-italic) version from
-  the Regular weight.
+  Rendered in layout/theme.liquid immediately AFTER
+  `{%- render 'theme-styles-variables' -%}` so these overrides win.
 {%- endcomment -%}
 
 {% style %}
   @font-face {
     font-family: "Advercase";
-    src: url("{{ 'Advercase-Regular.woff2' | asset_url }}") format("woff2"),
-         url("{{ 'Advercase-Regular.woff' | asset_url }}") format("woff");
+    src: url("{{ 'advercase-regular.woff2' | asset_url }}") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -45,8 +38,7 @@
 
   @font-face {
     font-family: "Advercase";
-    src: url("{{ 'Advercase-Bold.woff2' | asset_url }}") format("woff2"),
-         url("{{ 'Advercase-Bold.woff' | asset_url }}") format("woff");
+    src: url("{{ 'advercase-bold.woff2' | asset_url }}") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -54,9 +46,16 @@
 
   @font-face {
     font-family: "Advercase";
-    src: url("{{ 'Advercase-Italic.woff2' | asset_url }}") format("woff2"),
-         url("{{ 'Advercase-Italic.woff' | asset_url }}") format("woff");
+    src: url("{{ 'advercase-italic.woff2' | asset_url }}") format("woff2");
     font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Advercase";
+    src: url("{{ 'advercase-bold-italic.woff2' | asset_url }}") format("woff2");
+    font-weight: 700;
     font-style: italic;
     font-display: swap;
   }
